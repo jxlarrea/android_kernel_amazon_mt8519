@@ -1,0 +1,67 @@
+Device-Tree bindings for misc/i2c_detect.c driver
+
+Required properties:
+	- compatible = "amz,i2cdetect";
+	- reg : use any unsed address on bus
+	- chipid-reg : every child should have this property, i.e. register
+			address from which chipid/other chip specific info can
+			be read
+	- chipid : every child should have this property, i.e. expected value
+			of chipid/chip specific info
+
+For example
+
+&i2c0 {
+	detect@1 {
+		compatible = "amz,i2cdetect";
+		reg = <0x1>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "okay";
+
+		bma180@19 {
+			compatible = "bosch,bma253";
+			reg = <0x19>;
+			interrupt-parent = <&pio>;
+			interrupts = <19 (IRQ_TYPE_LEVEL_LOW)>;
+			status = "okay";
+			chipid-reg = <0x0>;
+			chipid = <0xfa>;
+		};
+
+		lis2dw12@1d {
+			compatible = "st,lis2dw12";
+			reg = <0x1d>;
+			interrupt-parent = <&gpio>;
+			interrupts = <1 IRQ_TYPE_EDGE_RISING>;
+			chipid-reg = <0xf>;
+			chipid = <0x44>;
+		};
+
+		lp5036@30 {
+			compatible = "ti,lp5036";
+			reg = <0x30>;
+			channel-map = /bits/ 8 <5 28 4 13 20 29 19 14 15 3 6
+				26 30 21 12 16 8 25 2 10 22 31 24 9
+				17 1 11 27 32 23 7 18 0 33 34 35>;
+			enable-gpio = <&pio 8 GPIO_ACTIVE_HIGH>;
+			status = "okay";
+			chipid-reg = <0x1>;
+			chipid = <0x3c>;
+		};
+
+		is31fl3236@3c {
+			compatible = "issi,is31fl3236";
+			reg = <0x3c>;
+			enable-gpio = <&pio 8 1>;
+			setup-device;
+			output-frequency = <PWM_OUTPUT_FREQ_25_KHZ>;
+			channel-map = /bits/ 8 <7 28 6 14 21 29 20 15 16 5 1
+				34 30 22 13 17 9 26 4 12 24 31 25 10
+				18 3 11 27 32 23 8 19 2 33 34 35>;
+			status = "okay";
+			chipid-reg = <0>;
+			chipid = <0>;
+		};
+	};
+};

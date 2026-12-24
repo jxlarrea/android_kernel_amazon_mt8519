@@ -1,0 +1,29 @@
+config MTK_HIFIXDSP_SUPPORT
+	tristate "Specify Platform Support HIFIxDSP"
+	help
+	  HIFIxDSP is a MediaTek in-house DSP which can do
+	  different audio process from IPI interface.
+	  Set Y to enable this feature.
+	  If unsure,
+	  Set N to stay with legacy feature.
+
+config MTK_HIFIXDSP_VERSION
+	string "MediaTek HIFIXDSP Version"
+	help
+	  For DSP kernel driver config. This config can
+	  indicate DSP version. This feature need to work
+	  with MTK_HIFIXDSP_SUPPORT.
+
+config REMAP_ON_DSP_BUS
+	bool "EMI Remap on DSP BUS"
+	help
+	  Emi remap maybe on DSP bus, this will effect module in DSP, like AFE,DMA
+	  to access emi.
+	  Say Y here if the emi remap in on dsp bus.
+	  If unsure, say N
+
+config AMAZON_DSP_FRAMEWORK
+	tristate "adf support"
+	default n
+	help
+		support adf;

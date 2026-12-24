@@ -1,0 +1,43 @@
+Binding for AW9120 LED Driver
+
+Required properties:
+  - compatible : should be "awinic,aw9120_led".
+  - reset-gpio : The reset pin: <&pio 4 1>
+  - reg : AW9110 LED controller address and size.
+
+Required properties under sub-node aw9120,led:
+  - aw9120,name : Name
+  - aw9120,brightness : brightness
+
+Optional properties under sub-node aw9120,led:
+  - aw9120,default_state: Support AW9120_ECHOUX_OFF, AW9120_ECHOUX_SOLID and
+    AW9120_ECHOUX_PULSING. Default is AW9120_ECHOUX_OFF.
+  - aw9120,default_color: Only valid when default_state is ECHOUX_STATE_SOLID.
+    Not valid When default_state is other value or doesn't exist.
+
+Example 1:
+	aw9120_led@2d {
+		compatible = "awinic,aw9120_led";
+		reg = <0x2d>;
+		reset-gpio = <&pio 4 1>;
+		status = "okay";
+		aw9120,led {
+			aw9120,name = "aw9120_led";
+			aw9120,brightness = <100>;
+			aw9120,default_state = <AW9120_ECHOUX_SOLID>;
+			aw9120,default_color = AW9120_COLOR_CYAN_ON;
+		};
+	};
+
+Example 2:
+	aw9120_led@2d {
+		compatible = "awinic,aw9120_led";
+		reg = <0x2d>;
+		reset-gpio = <&pio 4 1>;
+		status = "okay";
+		aw9120,led {
+			aw9120,name = "aw9120_led";
+			aw9120,brightness = <100>;
+			aw9120,default_state = <AW9120_ECHOUX_PULSING>;
+		};
+	};

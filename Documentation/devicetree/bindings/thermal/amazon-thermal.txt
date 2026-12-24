@@ -1,0 +1,90 @@
+* Amazon Thermal Driver
+
+* Thermistor
+Required properties:
+- compatible : Should be "amazon,virtual_sensor_thermistor".
+- pull-up-resistance: Resistance of pull up resistor in the resistor divider.
+- over-critical-low: Resistance at -40 Deg C.
+- pull-up-voltage: Resistor divider pull-up voltage (in mV).
+- ntc-table: The resistance to temperature table for this thermistor.
+             See dt-bindings/thermal/amazon,virtual_sensor_thermistor.h for values.
+- auxadc-channel: The AUXADC channel this thermistor is connected to.
+
+Example:
+thermistor_1 {
+	compatible = "amazon,thermistor";
+	pull-up-resistance = <10000>; /* 10 KOhm */
+	over-critical-low = <195652>; /* Resistance at -40 Deg C */
+	pull-up-voltage = <1800>; /* 1.8V pull-up */
+	ntc-table = <THERMISTOR_NCP15XH103>;
+	auxadc-channel = <9>;
+};
+
+* Ambient sensor driver
+
+Required properties:
+- compatible : Should be "amazon,ambient_temp_virtual_sensor".
+
+Example:
+ambient_sensor: ambient_temp_sensor {
+        compatible = "amazon,ambient_temp_virtual_sensor";
+};
+
+* Amazon Virtual Sensor Driver
+
+Required properties:
+- compatible : Should be "amazon,virtual_sensor".
+- #thermal-sensor-cells = <0>;
+- sensor-list-count : number of params for each sensor in the list
+- zone-list : a child node containing information about the thermal zones this sensor uses
+	- zone-list-count : list of physical sensors and their corresponding coefficients
+	- zone-names : collection of zone names that serve as a key to map to coefficients
+	- zone definitions (e.g. therm0_s = <0 0 0 0 (-40000) 125000>;)
+        <
+        offset.sign - 0 indicates "minus", 1 indicates "plus" offset
+        offset - Temperature offset
+ 		alpha - Exponential moving average alpha value
+		weight - Virtual sensor weight
+		min-value - the smallest possible value that could be valid for this physical sensor
+		max-value - the largest possible value that could be valid for this physical sensor
+		>
+	- Note: a min-value and max-value of 0 will be ignored and the range will not be checked
+
+Optional property:
+- moving-average-prop : moving average rate of change calculation properties
+		<
+		 ma_rate - moving average calculation rate in msec
+		 ma_alpha_p - moving average alpha_p; alpha = alpha_p/alpha_q
+		 ma_alpha_q - moving average alpha_q; alpha = alpha_p/alpha_q
+		 ma_roc_rate - rate of change calculation rate in msec
+		>
+Example:
+case_virtual_sensor: case-virtual-sensor {
+	compatible = "amazon,virtual_sensor";
+	#thermal-sensor-cells = <0>;
+
+	zone-list {
+		zone-list-count = <6>;
+		zone-names = "therm0_s", "therm1_s", "therm2_s", "wifi_temp";
+		therm0_s = <0 0 0 0 (-40000) 125000>;
+		therm1_s = <0 0 0 0 (-40000) 125000>;
+		therm2_s = <0 0 0 0 (-40000) 125000>;
+		wifi_temp = <0 0 0 0 0 0>;
+	};
+};
+
+* Amazon Cooler device
+
+Required properties:
+- compatible : Should be "amazon,thermal_cooler".
+- #cooling-cells = <2>;
+- min_state : min state of cooling device
+
+
+Example:
+wifi_cooler: wifi_cooler {
+        compatible = "amazon,thermal_cooler";
+        #cooling-cells = <2>;
+        max_state = <8>;
+}
+

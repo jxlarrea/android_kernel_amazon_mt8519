@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+
+/dts-v1/;
+#include "churro.dtsi"
+#include <dt-bindings/gpio/amzncpld-gpio.h>
+/ {
+	model = "Churro EVT1.1 MT8519";
+	compatible = "mediatek,churro", "mediatek,mt8519";
+
+	chosen {
+		bootargs = "";
+	};
+};
+
+/*CPLD*/
+&cpld {
+	status = "okay";
+};
+
+&volumeup_button {
+	gpios = <&cpld AMZ_CPLD_GPIO_BTN_VOL_UP_L GPIO_ACTIVE_LOW>;
+	/delete-property/ wakeup-source;
+};
+
+&volumedown_button {
+	gpios = <&cpld AMZ_CPLD_GPIO_BTN_VOL_DN_L GPIO_ACTIVE_LOW>;
+	/delete-property/ wakeup-source;
+};
+
+&gpio_privacy {
+	enable-gpio = <&cpld AMZ_CPLD_GPIO_SW_MUTE_SET GPIO_ACTIVE_HIGH>;
+
+	state_event {
+		gpios = <&cpld AMZ_CPLD_GPIO_MUTE_STATE_L GPIO_ACTIVE_LOW>;
+	};
+
+	button_event {
+		gpios = <&cpld AMZ_CPLD_GPIO_BTN_MUTE_L GPIO_ACTIVE_LOW>;
+		/delete-property/ wakeup-source;
+	};
+};
+
+/*Analog MIC*/
+&pio {
+	aud_pins_default: audiodefault {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO87__FUNC_I2SO_LRCK>,
+				 <PINMUX_GPIO88__FUNC_I2SO_BCK>,
+				 <PINMUX_GPIO93__FUNC_I2SO_DAT0>,
+				 <PINMUX_GPIO104__FUNC_I2SIN_D0>,
+				 <PINMUX_GPIO73__FUNC_PCM_TX>,
+				 <PINMUX_GPIO74__FUNC_PCM_RX>,
+				 <PINMUX_GPIO75__FUNC_PCM_WS>,
+				 <PINMUX_GPIO76__FUNC_PCM_CLK>,
+				 <PINMUX_GPIO56__FUNC_TDMIN_BCK>,
+				 <PINMUX_GPIO57__FUNC_TDMIN_LRCK>,
+				 <PINMUX_GPIO58__FUNC_TDMIN_MCK>,
+				 <PINMUX_GPIO59__FUNC_TDMIN_DI>,
+				 <PINMUX_GPIO46__FUNC_GPIO46>;
+		};
+	};
+};
+
+&afe {
+	/delete-property/ mediatek,dmic-two-wire-mode;
+	/delete-property/ mediatek,dmic-clk-phases;
+};
+
+&sound {
+	mediatek,etdm1-in-audio-codec-num = <2>;
+	mediatek,etdm1-in-audio-codec0 = <&tlv320adc5120_0>;
+	mediatek,etdm1-in-audio-codec-name0 = "tlv320adc5120";
+	mediatek,etdm1-in-codec-dai-name0 = "tlv320adc5120-codec-a";
+	mediatek,etdm1-in-audio-codec1 = <&tlv320adc5120_1>;
+	mediatek,etdm1-in-audio-codec-name1 = "tlv320adc5120";
+	mediatek,etdm1-in-codec-dai-name1 = "tlv320adc5120-codec-b";
+	mediatek,etdm1-in-format = "dsp_a";
+	mediatek,etdm1-in-bck-inverse=<1>;
+	mediatek,etdm1-in-mclk-multiplier=<128>;
+	mediatek,etdm1-in-master-clock=<1>;
+};
+
+/* LED */
+&aw21018_i2c0_20 {
+	/delete-property/ max-brightness;
+};
+
+&lp5018_i2c0_28 {
+	/delete-property/ max-brightness;
+};
+

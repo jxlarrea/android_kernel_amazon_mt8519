@@ -1,0 +1,20 @@
+Texas Instruments - tlv320adc3100 ADC module
+
+The tlv320adc3100 serial control bus communicates through I2C protocols
+
+Required properties:
+- compatible : "ti,tlv320adc3100"
+- reg : I2C slave address
+- enable-gpio : ADC reset GPIO number
+
+Optional properties:
+- mclk: Needed for Master Mode
+
+Example:
+
+tlv320adc3100: tlv320adc3100@18{
+   compatible = "ti,tlv320adc3100";
+   reg = <0x18>;
+   enable-gpio = <&pio 70 0>;
+   status = "okay";
+};

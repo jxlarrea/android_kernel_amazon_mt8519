@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+
+/dts-v1/;
+#include "cannoli-cheesecake.dtsi"
+
+/ {
+	model = "Cheesecake EVT MT8519";
+	compatible = "amzn,cheesecake-evt", "mediatek,mt8519";
+
+	chosen {
+		bootargs = "";
+	};
+};
+
+&cpld {
+	compatible = "amzn,cpld45575"; /* SLG4BZ45575 */
+};
+
+&action_button {
+	gpios = <&pio 41 GPIO_ACTIVE_LOW>;
+};
+
+&current_sense_i2c3_40 {
+        shunt-resistor = <30000>;
+};
+
+&disp_lp5036_i2c0_30 {
+	disp-fault-gpio = <&pio 61 GPIO_ACTIVE_LOW>;
+};
+
+&disp_is31fl3246_i2c0_30 {
+	disp-fault-gpio = <&pio 61 GPIO_ACTIVE_LOW>;
+};
+
+&disp_aw21036_i2c0_34 {
+	disp-fault-gpio = <&pio 61 GPIO_ACTIVE_LOW>;
+};

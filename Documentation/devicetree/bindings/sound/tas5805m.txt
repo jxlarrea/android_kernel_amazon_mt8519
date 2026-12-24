@@ -1,0 +1,34 @@
+Texas Instruments TAS5805m Stereo Audio amplifier
+
+Supports multi-codec configuration.
+
+Required properties:
+
+- compatible : "ti,tas5805m"
+- reg : I2C slave address
+- reset-gpio : DSP side GPIO number
+- dac-num : Codec position in a multi-codec config
+- speaker-config : Register values to load.
+	0 - Stereo (Default)
+	1 - Mono
+	2 - Woofer
+	3 - Tweeter
+
+Example:
+
+	tas5805m_1_dac: tas5805m@2c {
+		compatible = "ti,tas5805m";
+		reg = <0x2c>;
+		reset-gpio = <8>;
+		dac-num = <0>;
+		speaker-config = <2>;
+		status = "okay";
+	};
+
+	tas5805m_2_dac: tas5805m@2d {
+		compatible = "ti,tas5805m";
+		reg = <0x2d>;
+		dac-num = <1>;
+		speaker-config = <3>;
+		status = "okay";
+	};

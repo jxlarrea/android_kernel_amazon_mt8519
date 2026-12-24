@@ -1,0 +1,18 @@
+Texas Instruments - tlv320adc5120 ADC module
+
+The tlv320adc5120 serial control bus communicates through I2C protocols
+
+Required properties:
+- compatible : "ti,tlv320adc5120"
+- reg : I2C slave address
+
+Example:
+
+tlv320adc5120: tlv320adc5120@4e {
+	compatible = "ti,tlv320adc5120";
+	reg = <0x4e>;
+	adc-num = <0>;
+	channel-enable-map = <1 1>;
+	disable-suspend;
+	status = "okay";
+};

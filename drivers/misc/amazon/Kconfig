@@ -1,0 +1,19 @@
+#
+# Amazon Devices
+#
+
+config ACENNA
+	tristate "ACENNA"
+	default n
+	help
+	  This option enables support the ACENNA accelerator.
+	  If you are not sure, say N here.
+
+config NNA_MT8519
+	bool "NNA for MT8519"
+	depends on ARCH_MEDIATEK && ACENNA
+	help
+	  Select this when ACENNA run in MT8519 chip.
+	  If you are not sure, say N here.
+
+source "drivers/misc/amazon/dsp/Kconfig"

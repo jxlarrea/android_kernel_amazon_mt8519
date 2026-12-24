@@ -1,0 +1,23 @@
+IV_SENSE Kernel Driver
+----------------------
+
+Required Properties:
+compatible: must be "amazon,iv-sense-adc"
+io-channels: input to ADC
+iv-sense-sel: The GPIO used to control the mux
+	0 = Read current, 1 = Read voltage
+vdivres1: The resistor value of resistor 1 in the voltage divider in ohms
+vdivres2: The resistor value of resistor 2 in the voltage divider in ohms
+	The V_SENSE circuit has a voltage divider, which produces an output voltage that is a fraction of the input voltage. So in order to accurately calculate the input voltage we must add the math for this within our conversions. In this case, vdivres1 needs to be greater than vdivres2.
+
+Example:
+
+	iv_sense: iv_sense {
+		compatible = "amazon,iv-sense-adc";
+		io-channels = <&auxadc 3>;
+		/* output to SoC - 0=Read current, 1=Read voltage */
+		iv-sense-sel = <&pio 36 GPIO_ACTIVE_HIGH>;
+		vdivres1 = <825000>;
+		vdivres2 = <100000>;
+		status = "okay";
+	};

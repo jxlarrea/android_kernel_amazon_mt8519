@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+
+/dts-v1/;
+#include "cannoli-cheesecake.dtsi"
+
+/ {
+	model = "Cheesecake HVT MT8519";
+	compatible = "mediatek,cheesecake", "mediatek,mt8519";
+
+	chosen {
+		bootargs = "";
+	};
+};

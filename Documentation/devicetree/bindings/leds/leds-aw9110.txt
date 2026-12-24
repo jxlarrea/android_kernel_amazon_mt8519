@@ -1,0 +1,80 @@
+LED connected to AW9110 controller
+
+This controller is present on Pablo.
+The SOC drives the controller through I2C commands.
+
+Required properties:
+  - compatible : should be "awinic,aw9110_led".
+  - reset-gpio : The reset pin ex: <&pio 4 1>
+  - reg : AW9110 LED controller address and size.
+
+Required properties under sub-node aw9110,led:
+  - aw9110,name : Name
+  - aw9110,imax : max current
+  - aw9110,brightness : (legacy from original aw9110 sample code, not used for
+    Pablo)
+  - aw9110,max_brightness : (legacy from original aw9110 sample code, not used
+    for Pablo)
+
+Optional properties under sub-node aw9110,led:
+  The following parameters are only relevant if
+  default_state = <2> (blinking).
+  See ECHOUX_CURVE_TIME_* macros in
+  include/dt-bindings/leds/awinic,aw9110_led.h
+  for possible values.
+  - aw9110,rise_time: rise time for the periodic curve.
+  - aw9110,on_time: on time for the periodic curve.
+  - aw9110,fall_time: fall time for the periodic curve.
+  - aw9110,off_time: off time for the periodic curve.
+
+  - aw9110,default_state: Can be one of ECHOUX_STATE_OFF
+                                        or
+                                        ECHOUX_STATE_SOLID
+                                        or
+                                        ECHOUX_STATE_PULSING
+        if default_state is ECHOUX_STATE_PULSING, it will use rise_time,
+        on_time, fall_time and off_time in a periodic
+        fashion.
+   aw9110,default_color: rgb 0xRRGGBB.
+
+
+Examples:
+Scenario 1 : Solid White color a boot time.
+	aw9110_led@5b {
+		compatible = "awinic,aw9110_led";
+		reg = <0x5b>;
+		reset-gpio = <&pio 4 1>;
+		status = "okay";
+		aw9110,led {
+			aw9110,name = "aw9110_led";
+			aw9110,imax = <3>;
+			aw9110,brightness = <32>;
+			aw9110,max_brightness = <255>;
+			aw9110,rise_time = <ECHOUX_CURVE_TIME_630MS>;
+			aw9110,on_time = <ECHOUX_CURVE_TIME_0MS>;
+			aw9110,fall_time = <ECHOUX_CURVE_TIME_630MS>;
+			aw9110,off_time = <ECHOUX_CURVE_TIME_0MS>;
+			aw9110,default_state = <ECHOUX_STATE_SOLID>;
+			aw9110,default_color = <0xFFFFFF>; /* rgb 0xRRGGBB */
+		};
+	};
+
+Scenario 2 : Blinking red color at boot time
+	aw9110_led@5b {
+		compatible = "awinic,aw9110_led";
+		reg = <0x5b>;
+		reset-gpio = <&pio 4 1>;
+		status = "okay";
+		aw9110,led {
+			aw9110,name = "aw9110_led";
+			aw9110,imax = <3>;
+			aw9110,brightness = <32>;
+			aw9110,max_brightness = <255>;
+			aw9110,rise_time = <ECHOUX_CURVE_TIME_630MS>;
+			aw9110,on_time = <ECHOUX_CURVE_TIME_0MS>;
+			aw9110,fall_time = <ECHOUX_CURVE_TIME_630MS>;
+			aw9110,off_time = <ECHOUX_CURVE_TIME_0MS>;
+			aw9110,default_state = <ECHOUX_STATE_PULSING>;
+			aw9110,default_color = <0xFF0000>; /* rgb 0xRRGGBB */
+		};
+	};

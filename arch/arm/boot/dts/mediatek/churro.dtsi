@@ -1,0 +1,790 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+
+#include "mt8519-amzn.dtsi"
+#include <dt-bindings/input/linux-event-codes.h>
+
+/ {
+	chosen {
+		bootargs = "";
+		atag,chipid = <0x6000000 0x19850000 0x8a0000 0xca0000 0x0>;
+	};
+
+	mt8519_audio_codec: mt8519_audio_codec {
+		compatible = "mediatek,mt8519-codec";
+			mediatek,afe-regmap = <&afe>;
+			mediatek,apmixedsys-regmap = <&apmixedsys>;
+			mediatek,downlink-nle-support =<1>;
+			clocks = <&topckgen CLK_TOP_AUD_INTBUS_SEL>;
+			clock-names = "bus";
+	};
+
+	sound: sound {
+		compatible = "mediatek,mt8519-mendocino";
+		mediatek,platform = <&afe>;
+		mediatek,adsp-platform = <&adsp_pcm>;
+		mediatek,int-adda-audio-codec = <&mt8519_audio_codec>;
+		mediatek,int-adda-codec-dai-name = "mt8519-codec-dai";
+
+		/* tas 5805 Spkr Out - over etdm2 */
+		mediatek,etdm2-out-audio-codec = <&tas5805m_1_dac>;
+		mediatek,etdm2-out-audio-codec-name = "tas5805m_1_dac";
+		mediatek,etdm2-out-codec-dai-name = "tas5805m-amplifier-a";
+
+		/* etdmout2 fix format */
+		mediatek,etdm2-out-fix-rate = <48000>;
+		mediatek,etdm2-out-fix-channels = <2>;
+		mediatek,etdm2-out-fix-bit-width = <32>;
+
+		/* etdmin2 fix format */
+		mediatek,etdm2-in-fix-rate = <48000>;
+		mediatek,etdm2-in-fix-channels = <2>;
+		mediatek,etdm2-in-fix-bit-width = <32>;
+
+		pinctrl-names = "default",
+		"ext_spk_amp_on",
+		"ext_spk_amp_off";
+		pinctrl-0 = <&aud_pins_default>;
+		pinctrl-1 = <&aud_pins_extspkamp_on>;
+		pinctrl-2 = <&aud_pins_extspkamp_off>;
+		status = "okay";
+
+		woofer_irq-gpios = <&pio 7 GPIO_ACTIVE_LOW>;
+		/* debounce time in microseconds */
+		woofer-irq-debounce = <512000>;
+
+		#thermal-sensor-cells = <0>;
+	};
+
+	therm0: thermistor_0 {
+		compatible = "murata,ncp03wf104";
+		#thermal-sensor-cells = <0>;
+		pullup-uv = <1800000>;
+		pullup-ohm = <100000>;
+		pulldown-ohm = <0>;
+		io-channels = <&auxadc 0>;
+	};
+
+	therm1: thermistor_1 {
+		compatible = "murata,ncp03wf104";
+		#thermal-sensor-cells = <0>;
+		pullup-uv = <1800000>;
+		pullup-ohm = <100000>;
+		pulldown-ohm = <0>;
+		io-channels = <&auxadc 2>;
+	};
+
+	therm2: thermistor_2 {
+		compatible = "murata,ncp03wf104";
+		#thermal-sensor-cells = <0>;
+		pullup-uv = <1800000>;
+		pullup-ohm = <100000>;
+		pulldown-ohm = <0>;
+		io-channels = <&auxadc 3>;
+	};
+
+	/* case */
+	case_virtual_sensor: case-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "wifi_temp", "soc_max";
+			ap_ntc0 = <1 (-13900) 782 510 (-40000) 125000>;
+			ap_ntc1 = <1 69800 720 0 (-40000) 125000>;
+			ap_ntc2 = <1 71000 0 0 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 0 0 0 0>;
+		};
+	};
+
+	/* skin */
+	skin_virtual_sensor: skin-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "wifi_temp", "soc_max";
+			ap_ntc0 = <1 72600 417 1 (-40000) 125000>;
+			ap_ntc1 = <1 (-34900) 900 447 (-40000) 125000>;
+			ap_ntc2 = <1 67600 1 1 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 0 0 0 0>;
+		};
+	};
+
+	back_virtual_sensor: back-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "wifi_temp", "soc_max";
+			ap_ntc0 = <1 72600 417 1 (-40000) 125000>;
+			ap_ntc1 = <1 (-18500) 900 612 (-40000) 125000>;
+			ap_ntc2 = <1 67600 1 1 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 0 0 0 0>;
+		};
+	};
+
+	back_wifi_virtual_sensor: back-wifi-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "wifi_temp", "soc_max";
+			ap_ntc0 = <1 (-31600) 900 313 (-40000) 125000>;
+			ap_ntc1 = <1 (-8020) 900 274 (-40000) 125000>;
+			ap_ntc2 = <1 67600 1 (-1) (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 0 0 0 0>;
+		};
+	};
+
+	cpu_virtual_sensor: cpu-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "wifi_temp", "soc_max";
+			ap_ntc0 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc1 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc2 = <0 0 0 0 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 1000 1000 0 0>;
+		};
+	};
+
+	cpufilter_virtual_sensor: cpufilter-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+		moving-average-prop = <1000 5 100 0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "wifi_temp", "soc_max";
+			ap_ntc0 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc1 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc2 = <0 0 0 0 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 1000 1000 0 0>;
+		};
+	};
+
+	wifi_temp_sensor: wifi_temp_sensor {
+		compatible = "amazon,wifi_temp_sensor";
+		#thermal-sensor-cells = <0>;
+	};
+
+	wifi_cooler: wifi {
+		compatible = "amazon,thermal_cooler";
+		#cooling-cells = <2>;
+		max_state = <8>;
+	};
+
+	audio_cooler: audio_cooler {
+		compatible = "amazon,thermal_cooler";
+		#cooling-cells = <2>;
+		max_level = <3>;
+		max_state = <8>;
+	};
+
+	led_cooler: led_cooler {
+		compatible = "amazon,thermal_cooler";
+		#cooling-cells = <2>;
+		max_state = <3>;
+	};
+
+	pwm_leds: pwm_leds {
+		compatible = "pwm-rgb-leds";
+		status = "disabled";
+		red-led {
+			label = "red-led";
+			pwms = <&pwm 4 39385>;
+			pwm-names = "red-led";
+			active-low = <1>;
+			max-brightness = <255>;
+		};
+		green-led {
+			label = "green-led";
+			pwms = <&pwm 5 39385>;
+			pwm-names = "green-led";
+			active-low = <1>;
+			max-brightness = <255>;
+		};
+		blue-led {
+			label = "blue-led";
+			pwms = <&pwm 3 39385>;
+			pwm-names = "blue-led";
+			active-low = <1>;
+			max-brightness = <255>;
+		};
+	};
+
+	usb_p1_vbus: usb_vbus1@0 {
+		compatible = "regulator-fixed";
+		regulator-name = "usb1_vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&pio 20 0>;
+		enable-active-high;
+	};
+
+	gpio_keys: gpio-keys {
+		compatible = "gpio-keys";
+		autorepeat;
+		status = "okay";
+
+		volumeup_button: button@0 {
+			debounce-interval = <50>;
+			wakeup-source;
+			label = "volumeup";
+			linux,input-type = <0x1>;
+			linux,code = <115>;
+			gpios = <&pio 108 GPIO_ACTIVE_LOW>;
+			swdebounce-interval = <100>;
+			dyndebounce-interval = <0>;
+			dyndebounce-duration = <10000>;		/* 10 sec */
+		};
+
+		volumedown_button: button@1 {
+			debounce-interval = <50>;
+			wakeup-source;
+			label = "volumedown";
+			linux,input-type = <0x1>;
+			linux,code = <114>;
+			gpios = <&pio 106 GPIO_ACTIVE_LOW>;
+			swdebounce-interval = <100>;
+			dyndebounce-interval = <0>;
+			dyndebounce-duration = <10000>;		/* 10 sec */
+		};
+	};
+
+	gpio_privacy: gpio-privacy {
+		compatible = "gpio-privacy";
+		status="okay";
+
+		enable-gpio = <&pio 107 GPIO_ACTIVE_HIGH>;
+		enable-gpio-toggle-duration = <1000>;
+		auto-toggle-enable-gpio-time = <50>;
+		privacy-event-max-press-duration = <3000>;
+
+		state_event {
+			label = "mute state";
+			linux,input-type = <EV_SW>;
+			linux,code = <SW_MUTE_DEVICE>;
+
+			gpios = <&pio 96 GPIO_ACTIVE_LOW>;
+
+		};
+
+		button_event {
+			label = "mute";
+			linux,input-type = <EV_KEY>;
+			linux,code = <KEY_MUTE>;
+			debounce-interval = <0>;
+			wakeup-source;
+
+			gpios = <&pio 105 GPIO_ACTIVE_LOW>;
+		};
+	};
+
+	led_power: fixedregulator@6 {
+		compatible = "regulator-fixed";
+		regulator-name = "led_power";
+		gpio = <&pio 64 GPIO_ACTIVE_HIGH>;
+		startup-delay-us = <10000>;
+		enable-active-high;
+		regulator-boot-on;
+		pinctrl-names = "default";
+		pinctrl-0 = <&led_power_pins>;
+		status = "okay";
+	};
+};
+
+&adsp {
+	status = "okay";
+};
+
+&adsp_pcm {
+	mediatek,tdmin-mem-type = <2>;
+	mediatek,ul9-mem-type = <2>;
+	mediatek,ul2-mem-type = <2>;
+	mediatek,dl2-mem-type = <2>;
+	mediatek,dsp-boot-run = <0>;
+	status = "okay";
+};
+
+&adsp_mem_reserved {
+	reg = <0 0x50000000 0 0xf00000>;
+};
+
+&afe {
+	mediatek,etdm-clock-modes = <0 1>;
+	mediatek,etdm-out-data-modes = <0 1>;
+	mediatek,etdm-in-data-modes = <0 1>;
+	mediatek,etdm1-in-force-on;
+	mediatek,etdm1-in-force-mclk-freq = <12288000>;
+	mediatek,etdm1-in-force-format = "dsp_a";
+	mediatek,etdm1-in-force-bck-inverse;
+	mediatek,etdm1-in-force-rate = <16000>;
+	mediatek,etdm1-in-force-channels = <4>;
+	mediatek,etdm1-in-force-bit-width = <32>;
+	mediatek,etdm1-in-force-master-clock = <1>;
+	mediatek,etdm2-out-force-on;
+	mediatek,etdm2-in-force-on;
+	mediatek,etdm2-out-force-format = "i2s";
+	mediatek,etdm2-out-force-rate = <48000>;
+	mediatek,etdm2-out-force-channels = <2>;
+	mediatek,etdm2-out-force-bit-width = <32>;
+	mediatek,etdm2-in-force-format = "i2s";
+	mediatek,etdm2-in-force-rate = <48000>;
+	mediatek,etdm2-in-force-channels = <2>;
+	mediatek,etdm2-in-force-bit-width = <32>;
+	mediatek,gasrc0-fix-rate = <0 16000>;
+	mediatek,gasrc1-fix-rate = <0 16000>;
+	mediatek,gasrc2-fix-rate = <0 16000>;
+	mediatek,gasrc3-fix-rate = <0 16000>;
+	mediatek,dmic-two-wire-mode = <0>;
+	mediatek,dmic-clk-phases = <0 4>;
+	status = "okay";
+};
+
+&audio_asrc {
+	status = "disabled";
+};
+
+&auxadc {
+	expected-divider-voltage-raw = <800>;
+	ref-voltage-adc-channel = <1>;
+	has-error-correction;
+	status = "okay";
+};
+
+&dramc {
+	dram_type = <2>;
+	support_ch_cnt = <2>;
+	ch_cnt = <2>;
+	rk_cnt = <1>; /* dummy */
+	mr_cnt = <4>;
+	freq_cnt = <2>;
+	rk_size = <0x40000000>;  /* dummy */
+	mr = <0 0 0 0 0 0 0 0>;  /* dummy */
+	freq_step = <3200 2400>;
+};
+
+&extcon_usb {
+	id-gpios = <&pio 16 GPIO_ACTIVE_HIGH>;
+	vbus-gpios = <&pio 19 0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&usbextcon_pins_default>;
+	wakeup-source;
+	status = "disabled";
+};
+
+&hifidsp_audio_ipi {
+	status = "okay";
+};
+
+&i2c0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c0_pin>;
+	status = "okay";
+	clock-frequency = <400000>;
+
+	tas5805m_1_dac: tas5805m@2d {
+		compatible = "ti,tas5805m";
+		reg = <0x2d>;
+		use-ap-gpio;
+		reset-gpio = <&pio 46 GPIO_ACTIVE_HIGH>;
+		dac-num = <0>;
+		speaker-config = <4>;
+		ana-gain = <16>;
+		status = "disabled";
+	};
+
+	max98396_1_dac: max98396@38 {
+		compatible = "maxim,max98396";
+		reg = <0x38>;
+		maxim,reset-gpio = <&pio 46 GPIO_ACTIVE_HIGH>;
+		dac-num = <0>;
+		NOVBAT = <0>;
+		status = "disabled";
+		#thermal-sensor-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&max98396_irq_pins>;
+	};
+
+	aw21018_i2c0_20: aw21018@20 {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		compatible = "aw,aw21018";
+		reg = <0x20>;
+		vled-supply = <&led_power>;
+		max-brightness = <200>; /*limit maximum current 15ma*/
+		status = "disabled";
+		led@0 {
+			reg = <0>;
+			label = "ledmod_0";
+			aw,led-module = <4>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+		led@1 {
+			reg = <1>;
+			label = "ledmod_1";
+			aw,led-module = <3>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+		led@2 {
+			reg = <2>;
+			label = "ledmod_2";
+			aw,led-module = <2>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+		led@3 {
+			reg = <3>;
+			label = "ledmod_3";
+			aw,led-module = <1>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+		led@4 {
+			reg = <4>;
+			label = "ledmod_4";
+			aw,led-module = <0>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+	};
+
+	lp5018_i2c0_28: lp5018@28 {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		compatible = "ti,lp5018";
+		reg = <0x28>;
+		vled-supply = <&led_power>;
+		max-brightness = <192>; /*limit maximum current 15ma*/
+		dimming-curve = "linear"; /*linear or logarithmic*/
+		status = "disabled";
+		led@0 {
+			reg = <0>;
+			label = "ledmod_0";
+			ti,led-module = <4>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+		led@1 {
+			reg = <1>;
+			label = "ledmod_1";
+			ti,led-module = <3>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+		led@2 {
+			reg = <2>;
+			label = "ledmod_2";
+			ti,led-module = <2>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+		led@3 {
+			reg = <3>;
+			label = "ledmod_3";
+			ti,led-module = <1>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+		led@4 {
+			reg = <4>;
+			label = "ledmod_4";
+			ti,led-module = <0>;
+			rgb-map = /bits/ 8 <0 1 2>;
+			linux,default-trigger = "boot-anim";
+		};
+	};
+
+	tlv320adc5120_1: tlv320adc5120@4e {
+		compatible = "ti,tlv320adc5120";
+		reg = <0x4e>;
+		adc-num = <1>;
+		channel-enable-map = <0 1>;
+		disable-suspend;
+		status = "disabled";
+	};
+};
+
+&i2c1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c1_pin>;
+	status = "okay";
+	clock-frequency = <1000000>;
+
+	mt6395: mt6395@62 {
+		compatible = "mediatek,mt6395-regulator";
+		mt6395,irq-gpios = <&pio 49 0x0>;
+		reg = <0x62>;
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pmic_pins_eint>;
+	};
+};
+
+&i2c2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c2_pin>;
+	status = "okay";
+	clock-frequency = <400000>;
+
+	ti,ina231@40 {
+		compatible = "ti,ina231";
+		reg = <0x40>;
+		status = "disabled";
+		shunt-resistor = <30000>;
+		i-sense-alert = <&pio 60 GPIO_ACTIVE_LOW>;
+		threshold = <24>; /* 24W */
+		pinctrl-names = "default";
+		pinctrl-0 = <&ina231_alert_pins>;
+	};
+
+	tmp108@48 {
+		compatible = "ti,tmp108";
+		reg = <0x48>;
+		status = "okay";
+	};
+};
+
+&i2c3 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c3_pin>;
+	status = "okay";
+
+	cpld: cpld@8 {
+		compatible = "amzn,cpld45575"; /* SLG4BZ45575 */
+		gpio-controller;
+		wakeup-source;
+		#gpio-cells = <2>;
+		reg = <0x8>;
+		interrupt-parent = <&pio>;
+		interrupts = <86 (IRQ_TYPE_EDGE_BOTH)>;
+		interrupt-controller;
+		#interrupt-cells = <2>;
+		swdebounce-interval = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sirq_pin>;
+		status = "disabled";
+	};
+
+	es7243l_adc0: es7243l@10 {
+		compatible = "MicArray_0";
+		reg = <0x10>;
+		status = "disabled";
+	};
+
+	es7243l_adc1: es7243l@11 {
+		compatible = "MicArray_1";
+		reg = <0x11>;
+		status = "disabled";
+	};
+
+	tlv320adc5120_0: tlv320adc5120@4e {
+		compatible = "ti,tlv320adc5120";
+		reg = <0x4e>;
+		adc-num = <0>;
+		channel-enable-map = <1 1>;
+		disable-suspend;
+		status = "disabled";
+	};
+};
+
+&i2c4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4_pin>;
+	status = "disabled";
+};
+
+&nandc {
+	pinctrl-names = "default", "state_drive_high";
+	pinctrl-0 = <&nandc_pins_default>;
+	pinctrl-1 = <&nandc_pins_drive_high>;
+	status = "okay";
+};
+
+&auxadc {
+	status = "okay";
+};
+
+&pwm_pins_default {
+	pins_cmd_dat {
+		pinmux = <PINMUX_GPIO6__FUNC_PWM_2>,
+			<PINMUX_GPIO90__FUNC_PWM_3>,
+			<PINMUX_GPIO91__FUNC_PWM_4>,
+			<PINMUX_GPIO92__FUNC_PWM_5>;
+	};
+};
+
+&pwm {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm_pins_default>;
+	invert = <1>;
+	status = "okay";
+};
+
+&pio {
+	aud_pins_default: audiodefault {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO87__FUNC_I2SO_LRCK>,
+				 <PINMUX_GPIO88__FUNC_I2SO_BCK>,
+				 <PINMUX_GPIO93__FUNC_I2SO_DAT0>,
+				 <PINMUX_GPIO104__FUNC_I2SIN_D0>,
+				 <PINMUX_GPIO73__FUNC_PCM_TX>,
+				 <PINMUX_GPIO74__FUNC_PCM_RX>,
+				 <PINMUX_GPIO75__FUNC_PCM_WS>,
+				 <PINMUX_GPIO76__FUNC_PCM_CLK>,
+				 <PINMUX_GPIO56__FUNC_DMIC1_CLK>,
+				 <PINMUX_GPIO58__FUNC_DMIC1_DAT>,
+				 <PINMUX_GPIO59__FUNC_DMIC1_DAT_R>,
+				 <PINMUX_GPIO57__FUNC_TDMIN_LRCK>,
+				 <PINMUX_GPIO46__FUNC_GPIO46>;
+		};
+	};
+
+	aud_pins_extspkamp_on: audspkampon {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;
+			output-low;
+		};
+	};
+
+	aud_pins_extspkamp_off: audspkampoff {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;
+			output-high;
+		};
+	};
+
+	spis_pins: spis0 {
+		pins_spis {
+			pinmux = <PINMUX_GPIO84__FUNC_SPIS0_SO>;
+			bias-disable;
+			input-enable;
+		};
+	};
+
+	pmic_pins_eint: pmic_pins_eint{
+		pmic_pins {
+			pinmux = <PINMUX_GPIO49__FUNC_GPIO49>;
+			bias-disable;
+		};
+	};
+
+	uart1_pin: uart1_pin {
+		uart1_pins {
+			pinmux = <PINMUX_GPIO14__FUNC_URXD2>,
+				 <PINMUX_GPIO15__FUNC_UTXD2>;
+		};
+	};
+
+	usbextcon_pins_default: usbextcon_pins_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO19__FUNC_GPIO19>,
+				<PINMUX_GPIO16__FUNC_GPIO16>;
+			bias-disable;
+			input-enable;
+		};
+	};
+
+	sirq_pin: sirq_pin {
+		pins_dat {
+			pinmux = <PINMUX_GPIO86__FUNC_GPIO86>;
+			input-enable;
+			bias-disable;
+		};
+	};
+
+	led_power_pins: led_pwr_pins {
+		pins_fixed_regulator {
+			pinmux = <PINMUX_GPIO64__FUNC_GPIO64>;
+			bias-pull-up;
+		};
+	};
+
+	ina231_alert_pins: ina231_alert_pins {
+		pins_dat {
+			pinmux = <PINMUX_GPIO60__FUNC_GPIO60>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
+	max98396_irq_pins: max98396_irq_pins {
+		pins_dat {
+			pinmux = <PINMUX_GPIO7__FUNC_GPIO7>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
+	i2c1_pin: i2c1_pin {
+		pins_bus {
+			pinmux = <PINMUX_GPIO54__FUNC_SCL1>,
+				 <PINMUX_GPIO55__FUNC_SDA1>;
+			bias-pull-up = <MTK_PULL_SET_RSEL_111>;
+			mediatek,drive-strength-adv = <3>;
+		};
+	};
+
+};
+
+&pio {
+	gpio-ranges = <&pio 0 0 113>;
+};
+
+&spi {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spim_pins>;
+	status = "disabled";
+
+	spidev: spi@0 {
+		compatible = "mediatek,spi-mt65xx-test";
+		reg = <0>;
+		spi-max-frequency = <10000000>;
+	};
+};
+
+&spis {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spis_pins>;
+	status = "disabled";
+
+	slave: spis@0 {
+		compatible = "spi-slave-mt27xx-test";
+		reg = <0>;
+	};
+};
+
+&ssusb {
+	dr_mode = "peripheral"; /* 1: host, 2: device, 3 dual-mode */
+	/*extcon = <&extcon_usb>;*/
+	vbus-supply = <&usb_p1_vbus>;
+	maximum-speed = "high-speed";
+	mediatek,force-vbus;
+	phys = <&u2port0 PHY_TYPE_USB2>,
+			<&u2port1 PHY_TYPE_USB2>;
+	status = "okay";
+};
+
+&usb_host0 {
+	vbus-supply = <&usb_p1_vbus>;
+};
+
+&u3phy0 {
+	status = "okay";
+};
+
+&uart2 {
+	status = "okay";
+};
+
+#include "churro_thermal_zones.dtsi"
+#include "mt6395.dtsi"

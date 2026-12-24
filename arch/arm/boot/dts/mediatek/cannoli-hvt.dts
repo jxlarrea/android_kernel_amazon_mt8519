@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+
+/dts-v1/;
+#include "cannoli-cheesecake.dtsi"
+
+/ {
+	model = "Cannoli HVT MT8519";
+	compatible = "mediatek,cannoli", "mediatek,mt8519";
+
+	chosen {
+		bootargs = "";
+	};
+
+	/* bottom */
+	case_virtual_sensor: case-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "ap_ntc3", "ap_ntc4", "wifi_temp", "soc_max";
+			ap_ntc0 = <1 28800 17 346 (-40000) 125000>;
+			ap_ntc1 = <1 64200 4 29 (-40000) 125000>;
+			ap_ntc2 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc3 = <1 79400 372 (-35) (-40000) 125000>;
+			ap_ntc4 = <1 (-35900) 629 463 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 0 0 0 0>;
+		};
+	};
+
+	/* top */
+	skin_virtual_sensor: skin-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "ap_ntc3", "ap_ntc4", "wifi_temp", "soc_max";
+			ap_ntc0 = <1 25900 189 853 (-40000) 125000>;
+			ap_ntc1 = <1 114000 59 (-342) (-40000) 125000>;
+			ap_ntc2 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc3 = <1 39600 53 276 (-40000) 125000>;
+			ap_ntc4 = <1 71300 720 0 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 0 0 0 0>;
+		};
+	};
+
+	back_virtual_sensor: back-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "ap_ntc3", "ap_ntc4", "wifi_temp", "soc_max";
+			ap_ntc0 = <1 36800 298 135 (-40000) 125000>;
+			ap_ntc1 = <1 48600 6 52 (-40000) 125000>;
+			ap_ntc2 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc3 = <1 72300 417 (-6) (-40000) 125000>;
+			ap_ntc4 = <1 (-63500) 719 366 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 0 0 0 0>;
+		};
+	};
+
+	display_virtual_sensor: display-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "ap_ntc3", "ap_ntc4", "wifi_temp", "soc_max";
+			ap_ntc0 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc1 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc2 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc3 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc4 = <0 0 0 0 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 0 0 0 0>;
+		};
+	};
+
+	cpu_virtual_sensor: cpu-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "ap_ntc3", "ap_ntc4", "wifi_temp", "soc_max";
+			ap_ntc0 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc1 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc2 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc3 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc4 = <0 0 0 0 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 1000 1000 0 0>;
+		};
+	};
+
+	cpufilter_virtual_sensor: cpufilter-virtual-sensor {
+		compatible = "amazon,virtual_sensor";
+		#thermal-sensor-cells = <0>;
+		moving-average-prop = <1000 5 100 0>;
+
+		zone-list {
+			zone-names = "ap_ntc0", "ap_ntc1", "ap_ntc2", "ap_ntc3", "ap_ntc4", "wifi_temp", "soc_max";
+			ap_ntc0 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc1 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc2 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc3 = <0 0 0 0 (-40000) 125000>;
+			ap_ntc4 = <0 0 0 0 (-40000) 125000>;
+			wifi_temp = <0 0 0 0 0 0>;
+			soc_max = <0 0 1000 1000 0 0>;
+		};
+	};
+};

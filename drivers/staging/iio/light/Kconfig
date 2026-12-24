@@ -1,0 +1,27 @@
+#
+# Light sensors
+#
+menu "Light sensors"
+
+config TSL2x7x
+	tristate "TAOS TSL/TMD2x71 and TSL/TMD2x72 Family of light and proximity sensors"
+	depends on I2C
+	help
+	 Support for: tsl2571, tsl2671, tmd2671, tsl2771, tmd2771, tsl2572, tsl2672,
+	 tmd2672, tsl2772, tmd2772 devices.
+	 Provides iio_events and direct access via sysfs.
+
+config TSL2X7X_ENABLE_AUTOZERO_READ_BACK
+	bool "Enable periodic read test of AMS TSL2X7X Autozero functionality"
+	depends on ALS_TSL2x7x
+	help
+		Enables testing the autozero sequence for
+		the AMS TSL2X7X ALS.
+
+config TSL2540
+	tristate "AMS TSL2540 light-to-digital converter"
+	depends on I2C
+	help
+	 Driver for tsl2540. Based on the tsl2x7x driver.
+
+endmenu

@@ -1,0 +1,24 @@
+IV_SENSE Kernel Driver
+=======================
+
+Supported Chips
+----------------
+Texas Instruments, INA181, INA2181, INA4181
+Datasheet: Publicly available from: http://www.ti.com
+
+
+Description
+------------
+
+This driver handles the output from the INAx181 device. It controls a GPIO which outputs into a mux to determine which value we read from the ADC.
+
+We also handle the output and convert into mA or mV depending on if I_SENSE or V_SENSE were called respectively.
+
+
+Sysfs Interface
+---------------
+
+curr1_input - Read current value in mA
+
+in1_input - Read voltage value in mV
+

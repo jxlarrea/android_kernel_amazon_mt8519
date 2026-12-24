@@ -1,0 +1,7 @@
+config AMAZON_MT76X3_MODULES
+	tristate "Amazon MT7663 Wi-Fi and Bluetooth modules"
+	depends on MODULES && CFG80211
+	help
+	  Builds wlan_mt76x3_sdio.ko, wlan_mt76x3_sdio_prealloc.ko and
+	  btmtksdio.ko from drivers/amazon for the Echo Dot (5th gen). Set it
+	  to m so LineageOS installs kernel modules into the image.

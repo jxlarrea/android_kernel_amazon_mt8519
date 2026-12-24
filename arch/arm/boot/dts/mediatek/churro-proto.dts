@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+
+/dts-v1/;
+#include "churro.dtsi"
+
+/ {
+	model = "Churro proto MT8519";
+	compatible = "mediatek,churro", "mediatek,mt8519";
+
+	chosen {
+		bootargs = "";
+	};
+};
+
+&pwm_leds {
+	status = "okay";
+};

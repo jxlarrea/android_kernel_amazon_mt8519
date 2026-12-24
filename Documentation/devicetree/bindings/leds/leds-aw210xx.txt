@@ -1,0 +1,103 @@
+* Awinic - AW21018/AW21024/AW21036 RGB LED driver
+
+The AW210XX is multi-channel, I2C RGB LED Drivers that can group RGB LEDs into
+a LED group or control them individually.
+
+Required properties:
+	- compatible:
+		"aw,aw21018"
+		"aw,aw21024"
+		"aw,aw21036"
+	- reg :  I2C node address
+	- device_id:
+		"aw21018", AW21018
+		"aw21024", AW21024
+		"aw21036", AW21036
+	- #address-cells : 1
+	- #size-cells : 0
+
+Optional properties:
+	- enable-gpios : gpio pin to enable/disable the device.
+	- vled-supply : LED supply
+	- ledcalibparams : property to get the led calibramation parameter from
+	  bootloader. Bootloader will read calibration params and populate them
+	  in this property. This property is not required to explicitly
+	  populated in DT, bootloader will populate a new one if its not there.
+
+Required child properties:
+	- reg : Is the child node iteration.
+
+Required Child properties but only one should be defined per child:
+Either one of these two properties are required for each node.  The
+property aw,led-bank takes precedence over the aw,led-module within the same
+node.
+
+	- aw,led-module : This property denotes the single LED module number
+			  that will be controlled in the LED class instance.
+	- frame-channel-map : Property to pass the led channel mapping for a frame. Driver also look
+	  for this property to check if its led frame class or not.
+
+The LED outpus associated with the LED modules are defined in Table 1 of the
+corresponding data sheets.
+
+AW21018 - 6 Total RGB cluster LED outputs 0-5
+AW21024 - 8 Total RGB cluster LED outputs 0-7
+AW21036 - 12 Total RGB cluster LED outputs 0-11
+
+Optional child properties:
+	- label : see Documentation/devicetree/bindings/leds/common.txt
+	- linux,default-trigger :
+	   see Documentation/devicetree/bindings/leds/common.txt
+	- brightness : Default led brightness set during driver load
+	   (range 0 to 255)
+	- rgb-map : red/green/blue led corresponding order on hardware
+
+Examples:
+led-controller@29 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	compatible = "aw,aw21018";
+	reg = <0x29>;
+	enable-gpios = <&gpio1 28 GPIO_ACTIVE_HIGH>;
+	vled-supply = <&vmmcsd_fixed>;
+
+	led@0 {
+		reg = <0>;
+		label = "ledmod_0";
+		aw,led-module = <0>;
+		rgb-map = /bits/ 8 <0 1 2>;
+		linux,default-trigger = "boot-anim";
+	};
+
+	led@1 {
+		reg = <1>;
+		label = "ledmod_1";
+		aw,led-module = <1>;
+		rgb-map = /bits/ 8 <0 1 2>;
+		linux,default-trigger = "boot-anim";
+	};
+
+	led@2 {
+		reg = <2>;
+		label = "ledmod_2";
+		aw,led-module = <2>;
+		rgb-map = /bits/ 8 <0 1 2>;
+		linux,default-trigger = "boot-anim";
+	};
+
+	led@3 {
+		reg = <3>;
+		label = "ledmod_3";
+		aw,led-module = <3>;
+		rgb-map = /bits/ 8 <0 1 2>;
+		linux,default-trigger = "boot-anim";
+	};
+
+	led@4 {
+		reg = <4>;
+		label = "ledmod_4";
+		aw,led-module = <4>;
+		rgb-map = /bits/ 8 <0 1 2>;
+		linux,default-trigger = "boot-anim";
+	};
+};

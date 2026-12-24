@@ -1,0 +1,35 @@
+GPIO driver for i2c gpio extender implemented by Amazon in MUTE CPLD,
+which combines and exposes various button and common interrupt line on MIC board via i2c.
+
+Required properties:
+-------------------
+- gpio-controller : 	Marks the device node as a gpio controller.
+- #gpio-cells : 	Should be two.  The first cell is the pin number and
+			the second cell is used to specify the gpio polarity:
+				0 = active high
+				1 = active low
+- reg :			I2C RW address
+- compatible :		"amz,cpld"
+
+Optional
+--------
+- interrupts
+- interrupt-controller  To enable irqchip support
+- sw,debounce		Its the delay in msec which will used to scedule delayed irq work
+			to clear interrupt on CPLD
+
+Example:
+--------
+#include <dt-bindings/gpio/amzncpld-gpio.h>
+...
+cpld@08 {
+	compatible = "amzn,cpld";
+	gpio-controller;
+	#gpio-cells = <2>;
+	reg = <0x8>;
+	interrupt-parent = <&pio>;
+	interrupts = <111 (IRQ_TYPE_EDGE_BOTH)>;
+	interrupt-controller;
+	#interrupt-cells = <2>;
+	status = "okay";
+};

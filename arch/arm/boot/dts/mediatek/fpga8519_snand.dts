@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2021 MediaTek Inc.
+ * Author: Joe Yang <joe.yang@mediatek.com>
+ */
+
+/dts-v1/;
+#include "mt8519fpga.dtsi"
+
+/ {
+	model = "MediaTek MT8519 FPGA board";
+	compatible = "mediatek,mt8519fpga", "mediatek,mt8519";
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0 0x40000000 0 0x20000000>;
+	};
+
+	chosen {
+		bootargs = "console=ttyS0,921600n1 earlycon=uart8250,mmio32,0x11002000 init=/init ubi.mtd=8,4096 root=ubi0:rootfs rootfstype=ubifs skip_initramfs initcall_debug loglevel=8 androidboot.hardware=mt8519 androidboot.selinux=permissive maxcpus=2 androidboot.serialno=0123456789ABCDEF";
+	};
+};
+
+&i2c0 {
+	status = "disabled";
+};
+
+&i2c1 {
+	status = "disabled";
+};
+
+&i2c2 {
+	status = "disabled";
+};
+
+&i2c3 {
+	status = "disabled";
+};
+
+&i2c4 {
+	status = "disabled";
+};
+
+&nandc {
+	status = "okay";
+};
+
+&ssusb {
+	dr_mode = "peripheral"; /* 1: host, 2: device, 3 dual-mode */
+	maximum-speed = "high-speed";
+	mediatek,force-vbus;
+	status = "okay";
+};
+
+&uart0 {
+	status = "okay";
+};

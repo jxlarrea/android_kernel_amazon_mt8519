@@ -1,0 +1,45 @@
+* Binding for Awinic aw21036
+
+Required properties:
+	- compatible: "aw,aw21036"
+	- reg :  I2C node address
+	- #address-cells : 1
+	- #size-cells : 0
+
+Optional properties:
+	- disp-fault-gpio : gpio pin used as interrupt for display fault
+	- pinctrl-names : Name of pin group used to enable pull up for display
+	  fault gpio pin
+	- pinctrl-0 : Pin group used to enable pull up for display fault pin
+	- enable-gpios : gpio pin to enable/disable the device.
+	- vled-supply : LED supply
+	- ledcalibparams: property to get the led calibramation parameter from
+	  bootloader. Bootloader will read calibration params and populate them
+	  in this property. This property is not required to explicitly
+	  populated in DT, bootloader will populate a new one if its not there.
+
+Required child properties:
+	- reg : Is the child node iteration.
+
+Required Child properties but only one should be defined per child:
+Either one of these two properties are required for each node.  The
+property ti,led-bank takes precedence over the ti,led-module within the same
+node.
+
+	- aw,led-module : This property denotes the single LED module number
+			  that will be controlled in the LED class instance.
+	- aw,led-bank : This property denotes the LED module numbers that will
+			be controlled as a single RGB cluster.  Each LED module
+			number will be controlled by a single LED class instance.
+			There can only be one instance of the ti,led-bank
+			property for each device node.
+	- frame-channel-map : Property to pass the led channel mapping for a frame. Driver also look
+	  for this property to check if its led frame class or not.
+
+Optional child properties:
+	- label : see Documentation/devicetree/bindings/leds/common.txt
+	- linux,default-trigger :
+	   see Documentation/devicetree/bindings/leds/common.txt
+	- brightness : Default led brightness set during driver load
+	   (range 0 to 255)
+

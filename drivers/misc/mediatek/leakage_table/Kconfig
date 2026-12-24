@@ -1,0 +1,16 @@
+config MTK_STATIC_POWER
+	tristate "MTK STATIC POWER"
+	help
+	  This driver provides leakage efuse dump for
+	  multiple domain. Those leakage (mw) are
+	  calculated by Efuse value and ATE Voltage.
+	  Select "y" if you want to enable this features.
+	  Select "n" if unsure.
+
+config POWER_TABLE_MT8519
+	bool "POWER TABLE MT8519"
+	help
+	  This kernel config can be used to enable power table for MediaTek
+	  MT8519. If you enable MTK_STATIC_POWER in MT8519,
+	  you must enable this config.
+	  If unsure, say Y.

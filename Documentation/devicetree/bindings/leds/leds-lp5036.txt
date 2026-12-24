@@ -1,0 +1,39 @@
+Binding for TI LP5036 LED Driver
+
+Required Properties:
+	- compatible: "ti,lp5036"
+	- reg: I2C Slave Address
+
+Optional Properties:
+	- animation-play: signals that an animation should be played from the
+	  driver.
+	- animation-frame-delay-ms: the delay in ms between frames in the
+	  animation. Will be ignored if animation-play is omitted.
+	  Note: if not specified, the delay will default to 88 ms.
+	- led-regulator-supply: phandle to the gpio regulator connected to the
+	  reset pin.
+	- channel-map: mapping to specific hardware channels.
+	  Note: if not specified, or if values are not in the correct range,
+	  it will default to a one-to-one channel mapping.
+	- enable-gpio: phandle to the gpio connected to the EN pin.
+
+Example:
+	1) Setup the driver at address 0x30 on boot and play animation with a
+	   200 ms delay between animation frames:
+	lp5036@30 {
+		compatible = "ti,lp5036";
+		reg = <0x30>;
+		animation-play;
+		animation-frame-delay-ms = <200>;
+		led-regulator-supply = <&led_power>;
+	};
+
+	2) Setup the driver at address 0x30 on boot and switch channels 0 and 1:
+	lp5036@30 {
+		compatible = "ti,lp5036";
+		reg = <0x30>;
+		led-regulator-supply = <&led_power>;
+		channel-map = /bits/ 8 <1 0 2 4 3 5 7 6 8 10 9 11
+					13 12 14 16 15 17 19 18 20 22 21 23
+					25 24 26 28 27 29 31 30 32 34 33 35>;
+	};

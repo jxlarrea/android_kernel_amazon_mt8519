@@ -1,0 +1,48 @@
+Life Cycle Reasons Driver
+
+1. Overview:
+
+life_cycle_reasons driver provides the "life cycle reason" of Amazon device to
+userland application via /proc/life_cycle_reason. "life of reason" means why
+device got powered off or rebooted or booted. For example, device may
+get shutdown by thermal service due to an overheated CPU. During next booting,
+the life_cycle_reasons driver will find out the thermal shutdown reason and
+provides the reason to the /proc interface. Then userland application will read
+the /proc/life_cycle_reason and reports this abnormal event to device health
+servers.
+
+2. Interfaces for kernel:
+
+Following four kernel APIs are exported for other kernel components:
+
+int life_cycle_set_boot_reason(enum life_cycle_reason_t boot_reason);
+-This function will set the boot reason which causing device booting,
+ such as: kernel panics, normal reboot, power key turn on device etc.
+-Return 0 on success, -1 on failure.
+
+int life_cycle_set_shutdown_reason(enum life_cycle_reason_t shutdown_reason);
+-This function will set the shutdown reason which causing device shutdown.
+ such as: normal software shutdown, sudden power loss off and long press
+ powerkey off etc.
+-Return 0 on success, -1 on failure.
+
+
+int life_cycle_set_thermal_shutdown_reason(enum life_cycle_reason_t thermal_shutdown_reason);
+-This function will set the Thermal Shutdown reason which causing device
+ shutdown, such as: overheated cpus, overheated wifi, overheated PCB, overheated
+ PMIC etc.
+-Return 0 on success, -1 on failure.
+
+
+int life_cycle_set_special_mode(enum life_cycle_reason_t life_cycle_special_mode);
+-This function will set the special mode which causing device life cycle change,
+ such as: OTA mode, factory reset mode, low battery mode etc.
+-Return 0 on success, -1 on failure.
+
+3. Interfaces for userspace:
+A /proc/life_of_reason will be added. It will provides life cycle reason.
+For example, if device was booted because of connection to power supply, the
+output from /proc interface will be as following:
+
+cat /proc/life_cycle_reason
+Cold Boot By Power Supply
